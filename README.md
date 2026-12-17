@@ -4,11 +4,11 @@ OneiOS iKernel runtime for the Galaxy A56 (iPhone14,7 profile, iOS 27.2.1 / buil
 
 ## Downloads
 
-Get the latest app from the [v0.2.1-a56 release](https://github.com/joyusufx/oneios-a56-ikernel/releases/tag/v0.2.1-a56):
+Get the latest app from the [v0.2.2-a56 release](https://github.com/joyusufx/oneios-a56-ikernel/releases/tag/v0.2.2-a56):
 
 | File | Size | SHA-256 |
 |---|---|---|
-| `OneOS-oneios-a56-full-debug.apk` | 90 MB | `2bd079acda7ab9d3113724cfa23655602096f0397c08e91a700ffc212c2a128a` |
+| `OneOS-oneios-a56-full-debug.apk` | 90 MB | `aa1c8159ce76186f5bddbfc3bfee9762a72e243cc9003958286847861464a1d0` |
 
 The runtime package is on the [v0.2.0-a56 release](https://github.com/joyusufx/oneios-a56-ikernel/releases/tag/v0.2.0-a56):
 
@@ -18,11 +18,10 @@ The runtime package is on the [v0.2.0-a56 release](https://github.com/joyusufx/o
 
 `.sha256` files are attached to the releases as well.
 
-## What changed in v0.2.1
+## What changed
 
-- The app bundles the Galaxy A56 iPhone14,7 iOS 27.2.1 (24B156) profile and stages its own copy before `make-image`, so the profile is found even when the staged OneiOS runtime (0.1.93 upstream) predates it.
-- The old iOS 16.5 profile is no longer offered on the A56.
-- Make iOS image has a "Use an IPSW on this phone" option that passes a local IPSW as `source`.
+- v0.2.2: Make iOS image on the A56 fetches Apple's pinned iPhone18,2 24B156 kernelcache first and passes it to `make-image`, fixing the kernelcache hash mismatch with the iPhone14,7 27.2.1 profile (the runtime's 24B156 pairing set is prelinked with the iPhone18,2 kernelcache).
+- v0.2.1: The app bundles the Galaxy A56 iPhone14,7 iOS 27.2.1 (24B156) profile and stages its own copy before `make-image`, so the profile is found even when the staged OneiOS runtime (0.1.93 upstream) predates it. The old iOS 16.5 profile is no longer offered on the A56. Make iOS image has a "Use an IPSW on this phone" option that passes a local IPSW as `source`.
 
 ## Usage
 
